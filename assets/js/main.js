@@ -7,7 +7,7 @@ $("[data-c]").forEach(e=>{const v=C[e.dataset.c];if(v)e.textContent=v});
 $("[data-mail]").forEach(a=>a.href="mailto:"+C.EMAIL+(a.dataset.mail?"?subject="+encodeURIComponent(a.dataset.mail):""));
 $("[data-tel]").forEach(a=>a.href="tel:+"+intl);
 $("[data-wa]").forEach(a=>a.href="https://wa.me/"+intl);
-$("[data-form]").forEach(a=>{if(ready)a.href=C.GOOGLE_FORM_URL.split("?")[0];a.target="_blank";a.rel="noopener"});
+$("[data-form]").forEach(a=>{if(ready)a.href=C.GOOGLE_FORM_URL;a.target="_blank";a.rel="noopener"});
 /* Google Form embed: the one GOOGLE_FORM_URL from config.js */
 const box=document.getElementById("embed");
 if(box){
@@ -32,7 +32,7 @@ const rv=$(".rv");
 if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});rv.forEach(e=>io.observe(e))}
 else rv.forEach(e=>e.classList.add("in"));
 /* photo viewer: tap to open, tap again to zoom, arrows and Esc */
-const imgs=$("main img:not(.logo)").filter(i=>!i.closest(".hero"));
+const imgs=$("main img:not(.logo):not(.hero-img)");
 if(imgs.length){
 const lb=document.createElement("div");lb.id="lb";lb.hidden=true;lb.setAttribute("role","dialog");lb.setAttribute("aria-modal","true");lb.setAttribute("aria-label","Photo viewer");
 lb.innerHTML='<button class="lb-x" aria-label="Close">&times;</button><button class="lb-p" aria-label="Previous photo">&#8249;</button><button class="lb-n" aria-label="Next photo">&#8250;</button><div class="lb-v"><img alt=""></div><p class="lb-c"></p>';
