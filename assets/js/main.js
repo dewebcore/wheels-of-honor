@@ -1,5 +1,6 @@
 (function(){
 const C=window.WOH_CONFIG, page=document.body.dataset.page;
+const intl="234"+C.PHONE.replace(/\D/g,"").replace(/^0/,"");
 const ready=/^https:\/\//.test(C.GOOGLE_FORM_URL);
 const nav=[["index","Home"],["vote","Register and Vote"],["conference","Conference"],["contact","Contact"]];
 const file=p=>p==="index"?"./":p+".html";
@@ -8,16 +9,17 @@ document.getElementById("site-header").innerHTML=
 <button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
 <nav aria-label="Main"><ul id="links">${nav.map(n=>`<li><a href="${file(n[0])}"${n[0]===page?' aria-current="page"':''}>${n[1]}</a></li>`).join("")}
 <li><a class="btn" href="vote.html">Register and Vote Now</a></li></ul></nav></div></header>`;
-document.getElementById("site-footer").innerHTML=
-`<footer><div class="wrap"><p>Wheels of Honour 2027. Celebrate excellence. Drive innovation. Shape the future.</p>
-<p>Investing in Enterprise. Unlocking Opportunities. Honouring Excellence.</p>
-<p>${nav.map(n=>`<a href="${file(n[0])}">${n[1]}</a>`).join(" &nbsp; ")}</p></div></footer>`;
+document.getElementById("site-footer").innerHTML=`<footer><div class="wrap"><img class="f-logo" src="trpt-vehicles/emblem.webp" alt="" width="48" height="48">
+<p class="f-t">Wheels of Honour 2027</p><p>Investing in Enterprise. Unlocking Opportunities. Honouring Excellence.</p>
+<p><a href="mailto:${C.EMAIL}">${C.EMAIL}</a> &nbsp;|&nbsp; <a href="tel:+${intl}">${C.PHONE}</a></p>
+<p>${nav.map(n=>`<a href="${file(n[0])}">${n[1]}</a>`).join(" &nbsp; ")}</p>
+<p class="f-c">&copy; 2027 Wheels of Honour. All rights reserved.</p></div></footer>`;
 document.querySelectorAll("link[rel=icon]").forEach(l=>l.remove());const ic=document.createElement("link");ic.rel="icon";ic.type="image/webp";ic.href="trpt-vehicles/emblem.webp";document.head.appendChild(ic);
 const menu=document.getElementById("menu"),links=document.getElementById("links");
 menu.onclick=()=>menu.setAttribute("aria-expanded",links.classList.toggle("open"));
 document.querySelectorAll("[data-form]").forEach(a=>{if(ready)a.href=C.GOOGLE_FORM_URL.split("?")[0];a.target="_blank";a.rel="noopener"});
-document.querySelectorAll("[data-c]").forEach(e=>{const k=e.dataset.c,v=C[k];if(!v){e.textContent="To be announced";return}e.textContent=v;if(v.startsWith("["))return;e.classList.remove("ph-t");
-  const intl="234"+v.replace(/\D/g,"").replace(/^0/,"");
+document.querySelectorAll("[data-c]").forEach(e=>{const k=e.dataset.c,v=C[k];if(!v){e.remove();return}e.textContent=v;if(v.startsWith("["))return;e.classList.remove("ph-t");
+  
   if(k==="EMAIL")e.innerHTML=`<a href="mailto:${v}">${v}</a>`;
   if(k==="PHONE")e.innerHTML=`<a href="tel:+${intl}">${v}</a> <a href="https://wa.me/${intl}" target="_blank" rel="noopener">WhatsApp</a>`;});
 const box=document.getElementById("embed");
