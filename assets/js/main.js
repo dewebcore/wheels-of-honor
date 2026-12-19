@@ -16,7 +16,7 @@ document.querySelectorAll("link[rel=icon]").forEach(l=>l.remove());const ic=docu
 const menu=document.getElementById("menu"),links=document.getElementById("links");
 menu.onclick=()=>menu.setAttribute("aria-expanded",links.classList.toggle("open"));
 document.querySelectorAll("[data-form]").forEach(a=>{if(ready)a.href=C.GOOGLE_FORM_URL.split("?")[0];a.target="_blank";a.rel="noopener"});
-document.querySelectorAll("[data-c]").forEach(e=>{const k=e.dataset.c,v=C[k];e.textContent=v;if(v.startsWith("["))return;e.classList.remove("ph-t");
+document.querySelectorAll("[data-c]").forEach(e=>{const k=e.dataset.c,v=C[k];if(!v){e.textContent="To be announced";return}e.textContent=v;if(v.startsWith("["))return;e.classList.remove("ph-t");
   const intl="234"+v.replace(/\D/g,"").replace(/^0/,"");
   if(k==="EMAIL")e.innerHTML=`<a href="mailto:${v}">${v}</a>`;
   if(k==="PHONE")e.innerHTML=`<a href="tel:+${intl}">${v}</a> <a href="https://wa.me/${intl}" target="_blank" rel="noopener">WhatsApp</a>`;});
