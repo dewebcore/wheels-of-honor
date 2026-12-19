@@ -30,4 +30,22 @@ if(box){
 const cd=document.getElementById("cd");
 if(cd){const t=()=>{const d=new Date(C.EVENT_DATE)-Date.now();if(d<=0){cd.innerHTML="";return}
 cd.innerHTML=[[d/864e5,"days"],[d%864e5/36e5,"hours"],[d%36e5/6e4,"mins"]].map(x=>`<div><b>${Math.floor(x[0])}</b><small>${x[1]}</small></div>`).join("")};t();setInterval(t,3e4)}
+
+/* photo viewer: click to open, click again to zoom, arrows and Esc */
+const imgs=[...document.querySelectorAll("main img:not(.logo)")];
+if(imgs.length){
+const lb=document.createElement("div");lb.id="lb";lb.hidden=true;lb.setAttribute("role","dialog");lb.setAttribute("aria-label","Photo viewer");
+lb.innerHTML='<button class="lb-x" aria-label="Close">&times;</button><button class="lb-p" aria-label="Previous photo">&#8249;</button><button class="lb-n" aria-label="Next photo">&#8250;</button><div class="lb-v"><img alt=""></div><p class="lb-c"></p>';
+document.body.appendChild(lb);
+const v=lb.querySelector(".lb-v"),im=v.querySelector("img"),cap=lb.querySelector(".lb-c");let i=0,last;
+const show=n=>{i=(n+imgs.length)%imgs.length;im.src=imgs[i].currentSrc||imgs[i].src;im.alt=imgs[i].alt;cap.textContent=imgs[i].alt+" (tap photo to zoom)";lb.classList.remove("z");v.scrollTo(0,0)};
+const open=n=>{last=document.activeElement;show(n);lb.hidden=false;document.body.style.overflow="hidden";lb.querySelector(".lb-x").focus()};
+const close=()=>{lb.hidden=true;document.body.style.overflow="";if(last)last.focus()};
+imgs.forEach((m,n)=>{m.tabIndex=0;m.setAttribute("role","button");m.classList.add("zoomable");m.onclick=()=>open(n);m.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open(n)}}});
+im.onclick=e=>{const rx=e.offsetX/im.clientWidth,ry=e.offsetY/im.clientHeight,z=lb.classList.toggle("z");
+ if(z){v.scrollLeft=rx*im.clientWidth-v.clientWidth/2;v.scrollTop=ry*im.clientHeight-v.clientHeight/2}};
+v.onclick=e=>{if(e.target===v)close()};
+lb.querySelector(".lb-x").onclick=close;lb.querySelector(".lb-p").onclick=()=>show(i-1);lb.querySelector(".lb-n").onclick=()=>show(i+1);
+addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")show(i-1);if(e.key==="ArrowRight")show(i+1)});
+}
 })();
