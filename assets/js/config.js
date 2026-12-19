@@ -1,6 +1,6 @@
 /* ===== EDIT ONLY THIS FILE to change links and details ===== */
 window.WOH_CONFIG = {
-  GOOGLE_FORM_URL: "GOOGLE_FORM_URL",   // paste your ONE Google Form link here
+  GOOGLE_FORM_URL: "https://forms.gle/qzubG5SEN5y8S8UE8",
   EMAIL: "faurcontestprojects@gmail.com",
   PHONE: "08163193136",
   ADDRESS: "30, Onibu Ore",
