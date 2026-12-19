@@ -11,8 +11,7 @@ document.getElementById("site-header").innerHTML=
 document.getElementById("site-footer").innerHTML=
 `<footer><div class="wrap"><p>Wheels of Honour 2027. Celebrate excellence. Drive innovation. Shape the future.</p>
 <p>Investing in Enterprise. Unlocking Opportunities. Honouring Excellence.</p>
-<p>${nav.map(n=>`<a href="${file(n[0])}">${n[1]}</a>`).join(" &nbsp; ")}</p></div></footer>
-<div class="sticky"><a class="btn" href="vote.html">Register and Vote Now</a></div>`;
+<p>${nav.map(n=>`<a href="${file(n[0])}">${n[1]}</a>`).join(" &nbsp; ")}</p></div></footer>`;
 const menu=document.getElementById("menu"),links=document.getElementById("links");
 menu.onclick=()=>menu.setAttribute("aria-expanded",links.classList.toggle("open"));
 document.querySelectorAll("[data-form]").forEach(a=>{if(ready)a.href=C.GOOGLE_FORM_URL.split("?")[0];a.target="_blank";a.rel="noopener"});
