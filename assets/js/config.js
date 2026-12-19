@@ -5,5 +5,5 @@ window.WOH_CONFIG = {
   PHONE: "08163193136",
   ADDRESS: "30 Onibu Ore Street, Ikate, Surulere, Lagos",
   //VENUE: "[Lagos venue to be announced]",
-  //EVENT_DATE: "2027-04-24T09:00:00+01:00"
+  EVENT_DATE: "2027-04-24T09:00:00+01:00"
 };
