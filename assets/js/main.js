@@ -4,7 +4,7 @@ const ready=/^https:\/\//.test(C.GOOGLE_FORM_URL);
 const nav=[["index","Home"],["vote","Register and Vote"],["conference","Conference"],["contact","Contact"]];
 const file=p=>p==="index"?"./":p+".html";
 document.getElementById("site-header").innerHTML=
-`<header><div class="wrap nav"><a class="brand" href="./">Wheels <span>of</span> Honour</a>
+`<header><div class="wrap nav"><a class="brand" href="./"><img src="trpt-vehicles/emblem.webp" alt="" width="40" height="40">Wheels <span>of</span> Honour</a>
 <button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
 <nav aria-label="Main"><ul id="links">${nav.map(n=>`<li><a href="${file(n[0])}"${n[0]===page?' aria-current="page"':''}>${n[1]}</a></li>`).join("")}
 <li><a class="btn" href="vote.html">Register and Vote Now</a></li></ul></nav></div></header>`;
@@ -12,6 +12,7 @@ document.getElementById("site-footer").innerHTML=
 `<footer><div class="wrap"><p>Wheels of Honour 2027. Celebrate excellence. Drive innovation. Shape the future.</p>
 <p>Investing in Enterprise. Unlocking Opportunities. Honouring Excellence.</p>
 <p>${nav.map(n=>`<a href="${file(n[0])}">${n[1]}</a>`).join(" &nbsp; ")}</p></div></footer>`;
+document.querySelectorAll("link[rel=icon]").forEach(l=>l.remove());const ic=document.createElement("link");ic.rel="icon";ic.type="image/webp";ic.href="trpt-vehicles/emblem.webp";document.head.appendChild(ic);
 const menu=document.getElementById("menu"),links=document.getElementById("links");
 menu.onclick=()=>menu.setAttribute("aria-expanded",links.classList.toggle("open"));
 document.querySelectorAll("[data-form]").forEach(a=>{if(ready)a.href=C.GOOGLE_FORM_URL.split("?")[0];a.target="_blank";a.rel="noopener"});
