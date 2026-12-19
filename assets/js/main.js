@@ -15,7 +15,7 @@ document.getElementById("site-footer").innerHTML=
 <div class="sticky"><a class="btn" href="vote.html">Register and Vote Now</a></div>`;
 const menu=document.getElementById("menu"),links=document.getElementById("links");
 menu.onclick=()=>menu.setAttribute("aria-expanded",links.classList.toggle("open"));
-document.querySelectorAll("[data-form]").forEach(a=>{if(ready)a.href=C.GOOGLE_FORM_URL;a.target="_blank";a.rel="noopener"});
+document.querySelectorAll("[data-form]").forEach(a=>{if(ready)a.href=C.GOOGLE_FORM_URL.split("?")[0];a.target="_blank";a.rel="noopener"});
 document.querySelectorAll("[data-c]").forEach(e=>{const k=e.dataset.c,v=C[k];e.textContent=v;if(v.startsWith("["))return;e.classList.remove("ph-t");
   const intl="234"+v.replace(/\D/g,"").replace(/^0/,"");
   if(k==="EMAIL")e.innerHTML=`<a href="mailto:${v}">${v}</a>`;
@@ -24,7 +24,7 @@ const box=document.getElementById("embed");
 if(box){
   if(ready&&C.GOOGLE_FORM_URL.includes("docs.google.com/forms")){
     const f=document.createElement("iframe");f.title="Wheels of Honour registration and voting form";f.loading="lazy";
-    f.src=C.GOOGLE_FORM_URL+(C.GOOGLE_FORM_URL.includes("?")?"&":"?")+"embedded=true";box.appendChild(f);
+    f.src=C.GOOGLE_FORM_URL.split("?")[0]+"?embedded=true";box.appendChild(f);
   }else box.innerHTML='<div class="note"><strong>'+(ready?'Use the full form link to show the form here.':'Form link not set yet.')+'</strong><br>Set GOOGLE_FORM_URL in assets/js/config.js. Use the long docs.google.com/forms link.</div>';
 }
 const cd=document.getElementById("cd");
