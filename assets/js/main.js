@@ -16,7 +16,10 @@ document.getElementById("site-footer").innerHTML=
 const menu=document.getElementById("menu"),links=document.getElementById("links");
 menu.onclick=()=>menu.setAttribute("aria-expanded",links.classList.toggle("open"));
 document.querySelectorAll("[data-form]").forEach(a=>{if(ready)a.href=C.GOOGLE_FORM_URL;a.target="_blank";a.rel="noopener"});
-document.querySelectorAll("[data-c]").forEach(e=>e.textContent=C[e.dataset.c]);
+document.querySelectorAll("[data-c]").forEach(e=>{const k=e.dataset.c,v=C[k];e.textContent=v;if(v.startsWith("["))return;e.classList.remove("ph-t");
+  const intl="234"+v.replace(/\D/g,"").replace(/^0/,"");
+  if(k==="EMAIL")e.innerHTML=`<a href="mailto:${v}">${v}</a>`;
+  if(k==="PHONE")e.innerHTML=`<a href="tel:+${intl}">${v}</a> <a href="https://wa.me/${intl}" target="_blank" rel="noopener">WhatsApp</a>`;});
 const box=document.getElementById("embed");
 if(box){
   if(ready&&C.GOOGLE_FORM_URL.includes("docs.google.com/forms")){
