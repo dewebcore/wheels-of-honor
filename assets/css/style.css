@@ -46,8 +46,6 @@ nav .btn{padding:.55rem 1rem;font-size:.9rem;border-bottom:2px solid var(--gold)
 .ph-t{border:1px dashed var(--gold);padding:.1rem .45rem;border-radius:3px;color:var(--gold2);font-size:.92em}
 .gal{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.gal img{border-radius:6px;border:1px solid var(--line);aspect-ratio:3/2;object-fit:cover;width:100%}
 footer{border-top:1px solid var(--line);padding:2.2rem 0;color:var(--mute);font-size:.92rem;text-align:center}footer p{margin-inline:auto}
-.sticky{display:none}
-@media(max-width:820px){.sticky{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom,0px));background:rgba(7,18,43,.97);border-top:1px solid var(--line)}.sticky .btn{display:block;text-align:center}body{padding-bottom:72px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 .zoomable{cursor:zoom-in;transition:transform .25s,box-shadow .25s}
