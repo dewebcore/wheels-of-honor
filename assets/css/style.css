@@ -130,6 +130,7 @@ header nav a[aria-current="page"],header nav a:not(.btn):hover{border-color:var(
 .nom-media .emb{inset:auto;left:33%;top:50%;width:34%;height:auto;aspect-ratio:1;transform:translateY(-50%);object-fit:contain;border-radius:50%}
 .nom-body{display:flex;flex:1;flex-direction:column;gap:.8rem;padding:1rem 1.1rem 1.1rem;border-top:3px solid var(--gold)}
 .nom-body h3{margin:0;font-size:1.4rem}.nom-body .btn{margin-top:auto}.nom-body .vt{display:none}
+@media(min-width:1001px) and (max-width:1160px){.nom-body h3{min-height:2.2em;font-size:1.3rem}}
 .rk{position:absolute;z-index:1;top:.8rem;left:.8rem;padding:.25rem .7rem;border-radius:999px;background:var(--gold);color:#1a1405;font:700 .78rem var(--sans);letter-spacing:.08em}
 @media(max-width:640px){.nom-body{padding:.75rem;gap:.6rem}.nom-body h3{min-height:2.3em;font-size:1.1rem}.nom-body .vl{display:none}.nom-body .vt{display:inline}.rk{top:.5rem;left:.5rem}}
 
